@@ -1,0 +1,280 @@
+/* theme.css – минималистичная тема для desktop‑приложения конвертера единиц */
+
+.root {
+    /* Основная палитра */
+    -color-bg: #f5f7fa;
+    -color-surface: #ffffff;
+    -color-primary: #4fc3f7;
+    -color-primary-dark: #29b6f6;
+    -color-primary-light: #e1f5fe;
+
+    -color-text: #2c3e50;
+    -color-text-secondary: #7f8c8d;
+    -color-border: #dcdfe6;
+
+    /* Выразительный disabled фон для TextField результата */
+    -color-disabled-result-bg: #eef2f6;
+    -color-disabled-result-text: #2c3e50;
+    -color-disabled-result-border: #b0bec5;
+
+    -color-success: #66bb6a;
+    -color-shadow: rgba(0, 0, 0, 0.05);
+
+    -fx-font-family: "Segoe UI", "Roboto", "System", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -color-bg;
+
+    -padding-small: 8px;
+    -padding-medium: 16px;
+    -padding-large: 24px;
+}
+
+/* === Контейнеры === */
+VBox, HBox {
+    -fx-alignment: center;
+    -fx-spacing: 8px;
+}
+
+/* === Label === */
+Label {
+    -fx-text-fill: -color-text;
+    -fx-font-size: 14px;
+    -fx-alignment: center-left;
+}
+
+.equals-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primary-dark;
+    -fx-padding: 0 8px 0 8px;
+    -fx-alignment: center;
+}
+
+/* === Container и Card === */
+.container {
+    -fx-alignment: center;
+    -fx-padding: 16px;
+    -fx-background-color: transparent;
+}
+
+.card {
+    -fx-alignment: center;
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+    -fx-effect: dropshadow(gaussian, -color-shadow, 8, 0.0, 0, 2);
+}
+
+/* === Базовый стиль кнопки === */
+Button {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+}
+
+Button:hover {
+    -fx-background-color: #f0f3f8;
+    -fx-border-color: -color-primary;
+    -fx-effect: dropshadow(gaussian, -color-shadow, 4, 0.0, 0, 1);
+}
+
+Button:pressed {
+    -fx-background-color: #e2e8f0;
+    -fx-border-color: -color-primary-dark;
+    -fx-effect: innershadow(gaussian, rgba(0,0,0,0.1), 4, 0.0, 0, 0);
+}
+
+Button:focused {
+    -fx-border-color: -color-primary;
+    -fx-border-width: 2px;
+}
+
+Button:disabled {
+    -fx-opacity: 0.6;
+    -fx-background-color: #eef2f6;
+    -fx-text-fill: #b0bec5;
+    -fx-border-color: -color-border;
+}
+
+/* Primary button */
+.primary-button {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-font-weight: bold;
+}
+
+.primary-button:hover {
+    -fx-background-color: #29b6f6;
+    -fx-effect: dropshadow(gaussian, rgba(79,195,247,0.3), 6, 0.0, 0, 2);
+}
+
+.primary-button:pressed {
+    -fx-background-color: #039be5;
+    -fx-effect: innershadow(gaussian, rgba(0,0,0,0.15), 6, 0.0, 0, 0);
+}
+
+.primary-button:disabled {
+    -fx-background-color: #eef2f6;
+    -fx-text-fill: #b0bec5;
+    -fx-border-color: -color-border;
+}
+
+.switch-button {
+    -fx-background-color: -color-primary-light;
+    -fx-border-color: transparent;
+    -fx-text-fill: -color-text-secondary;
+    -fx-padding: 8px 16px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-alignment: center;
+    -fx-font-weight: normal;
+    -fx-font-size: 20px;
+}
+
+.switch-button:hover {
+    -fx-background-color: -color-primary-light;
+    -fx-text-fill: -color-primary-dark;
+    -fx-border-color: transparent;
+}
+
+.switch-button:pressed {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: white;
+}
+
+/* Активное состояние (selected) */
+.switch-button:selected {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(79,195,247,0.4), 6, 0.0, 0, 1);
+}
+
+/* Для ToggleButton, когда он выбран */
+.toggle-button:selected {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: white;
+}
+
+/* === Поля ввода === */
+TextField, ComboBox {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text;
+    -fx-prompt-text-fill: -color-text-secondary;
+    -fx-alignment: center-left;
+}
+
+TextField:focused, ComboBox:focused {
+    -fx-border-color: -color-primary;
+    -fx-border-width: 2px;
+}
+
+TextField:hover, ComboBox:hover {
+    -fx-border-color: -color-primary-dark;
+}
+
+/* Disabled TextField – выразительный стиль для отображения результата */
+TextField:disabled {
+    -fx-background-color: -color-disabled-result-bg;
+    -fx-text-fill: -color-disabled-result-text;
+    -fx-border-color: -color-disabled-result-border;
+    -fx-border-width: 1.5px;
+    -fx-opacity: 1.0;
+    -fx-prompt-text-fill: transparent;
+    -fx-font-weight: bold;
+    /* Добавляем лёгкую внутреннюю тень для глубины */
+    -fx-effect: innershadow(gaussian, rgba(0,0,0,0.03), 4, 0.0, 0, 0);
+}
+
+/* ComboBox Disabled */
+ComboBox:disabled {
+    -fx-background-color: #eef2f6;
+    -fx-text-fill: #b0bec5;
+    -fx-border-color: #b0bec5;
+    -fx-opacity: 1.0;
+}
+
+/* Стилизация выпадающего списка */
+.combo-box-base {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.combo-box-base:hover {
+    -fx-border-color: -color-primary-dark;
+}
+
+.combo-box-base:focused {
+    -fx-border-color: -color-primary;
+    -fx-border-width: 2px;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 8px 0 0;
+}
+
+.combo-box .arrow {
+    -fx-background-color: -color-text-secondary;
+    -fx-shape: "M 0 0 L 4 5 L 8 0 Z";
+    -fx-scale-shape: false;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 4px;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 4px;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: -color-primary-light;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: white;
+}
+
+/* Класс для дополнительной кастомизации полей ввода */
+.input-field:disabled {
+    -fx-background-color: -color-disabled-result-bg;
+    -fx-text-fill: -color-disabled-result-text;
+    -fx-border-color: -color-disabled-result-border;
+    -fx-font-weight: bold;
+}
+
+/* Убираем стандартный фокусный пунктир */
+*:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}

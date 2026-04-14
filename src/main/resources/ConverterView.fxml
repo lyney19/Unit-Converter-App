@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ConverterController"
+            styleClass="container">
+
+    <center>
+        <VBox styleClass="card">
+            <HBox>
+                <TextField fx:id="fromField" onAction="#onConvert" prefWidth="100"/>
+                <ComboBox fx:id="fromMeasurementUnit"/>
+
+                <Button text="↔" styleClass="switch-button" onAction="#onSwitch"/>
+
+                <TextField fx:id="toField" disable="true" prefWidth="100"/>
+                <ComboBox fx:id="toMeasurementUnit"/>
+            </HBox>
+
+            <Button text="Convert" onAction="#onConvert" styleClass="primary-button"/>
+        </VBox>
+    </center>
+
+</BorderPane>
